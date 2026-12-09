@@ -12,8 +12,8 @@ use axum::response::IntoResponse;
 use axum::routing::get;
 use axum::{serve, Router};
 // axum 0.7's WebSocket only implements Stream + Sink; splitting needs futures-util.
-use futures_util::{SinkExt, StreamExt};
 use dashmap::DashMap;
+use futures_util::{SinkExt, StreamExt};
 use tokio::sync::mpsc::UnboundedSender;
 
 use pairplay_proto::{decode, encode, gen_code, ClientMsg, ServerMsg};
@@ -105,24 +105,13 @@ async fn handle_socket(socket: WebSocket, shared: Arc<Shared>) {
                     })));
                 }
             }
-            ClientMsg::Sync {
-                id: sync_id,
-                bpm,
-                rms,
-                ts_ms,
-            } => {
+            ClientMsg::Sync { id: sync_id, bpm, rms, ts_ms } => {
                 if let Some(code) = &room {
                     broadcast(
                         &shared,
                         code,
                         id,
-                        &ServerMsg::Sync {
-                            from: name.clone(),
-                            id: sync_id,
-                            bpm,
-                            rms,
-                            ts_ms,
-                        },
+                        &ServerMsg::Sync { from: name.clone(), id: sync_id, bpm, rms, ts_ms },
                     );
                 }
             }

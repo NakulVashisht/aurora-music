@@ -4,7 +4,7 @@ Overrides MASTER.md for the About panel inside the main window.
 
 ## Layout
 - Single-column centered card, max-width 480px.
-- Aura logo (static orb render — uses the active palette's core + glow gradient).
+- Aurora logo (static orb render — uses the active palette's core + glow gradient).
 - Version string: JetBrains Mono `--text-sm`.
 - Stack credits: "Built with Tauri 2 · SolidJS · Tailwind CSS v4 · rustfft · cpal".
 

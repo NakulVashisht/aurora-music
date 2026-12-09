@@ -11,5 +11,5 @@ export interface TrackInfo {
 
 /** Subscribe to the 600 ms OS media-session snapshots pushed by `nowplaying::spawn`. */
 export function onNowPlaying(cb: (t: TrackInfo | null) => void) {
-  return listen<TrackInfo | null>("aura://nowplaying", (e) => cb(e.payload));
+  return listen<TrackInfo | null>("aurora://nowplaying", (e) => cb(e.payload));
 }

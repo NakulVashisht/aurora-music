@@ -1,5 +1,5 @@
 // Auto-generated orb palette values — shared between CSS tokens and GLSL uniforms.
-// Source of truth: design-system/aura/MASTER.md § Orb Theme Palettes
+// Source of truth: design-system/aurora/MASTER.md § Orb Theme Palettes
 // Regenerate this file whenever palette hex values change.
 
 export interface OrbPalette {

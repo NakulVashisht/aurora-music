@@ -23,8 +23,6 @@ pub fn pick_format(device: &Device) -> anyhow::Result<(StreamConfig, SampleForma
             .filter(|c| c.sample_format() == want)
             .max_by(|a, b| a.max_sample_rate().cmp(&b.max_sample_rate()))
         {
-            // Clone: SupportedStreamConfigRange is consumed by with_max_sample_rate.
-            let c = c.clone();
             return Ok((c.with_max_sample_rate().config(), want));
         }
     }
@@ -65,13 +63,7 @@ pub fn open_stream(device: &Device, tx: HeapProd<f32>) -> anyhow::Result<(Stream
         None,
     )?;
     stream.play()?;
-    Ok((
-        stream,
-        CaptureInfo {
-            sample_rate: config.sample_rate.0,
-            channels,
-        },
-    ))
+    Ok((stream, CaptureInfo { sample_rate: config.sample_rate.0, channels }))
 }
 
 /// Interleaved multi-channel -> mono.

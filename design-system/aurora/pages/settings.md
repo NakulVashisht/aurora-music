@@ -21,7 +21,7 @@ Overrides MASTER.md for the Settings panel inside the main window.
 ## System Settings
 - Autostart toggle.
 - Global shortcut display: JetBrains Mono, showing current binding (e.g., `Ctrl+Shift+A`).
-- Theme mode: "Dark" only (no light mode). Show as disabled option with note "Aura is dark-only".
+- Theme mode: "Dark" only (no light mode). Show as disabled option with note "Aurora is dark-only".
 
 ## Save Behavior
 - Settings persist via Tauri store plugin on change (no "Save" button).

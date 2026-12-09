@@ -53,11 +53,11 @@ translations so future contributors understand the choices.
 
 ## Why No Heavy Libraries
 
-Aura bans GSAP, Framer Motion, Lottie, Pixi, three.js. Rationale:
+Aurora bans GSAP, Framer Motion, Lottie, Pixi, three.js. Rationale:
 - WebGL2 shader handles all orb animation natively.
 - CSS + WAAPI covers every UI motion pattern needed.
 - Tauri's WebView2 already runs at 60Hz compositor — no render-loop library required.
-- Keeping the bundle small aligns with Aura's <50MB memory budget.
+- Keeping the bundle small aligns with Aurora's <50MB memory budget.
 
 ## SolidJS Gotchas for This Team
 

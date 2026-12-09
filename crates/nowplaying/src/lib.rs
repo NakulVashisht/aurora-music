@@ -15,12 +15,12 @@ pub trait NowPlayingSource: Send {
     fn snapshot(&mut self) -> Option<TrackInfo>;
 }
 
-#[cfg(target_os = "windows")]
-pub mod smtc;
 #[cfg(target_os = "macos")]
 pub mod applescript;
 #[cfg(target_os = "linux")]
 pub mod playerctl;
+#[cfg(target_os = "windows")]
+pub mod smtc;
 
 /// Platform default source.
 pub fn default_source() -> Box<dyn NowPlayingSource> {

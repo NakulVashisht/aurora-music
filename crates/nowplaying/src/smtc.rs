@@ -51,12 +51,8 @@ impl NowPlayingSource for Smtc {
         let artist = props.Artist().map(|a| text(&a)).unwrap_or_default();
         let album = props.AlbumTitle().map(|a| text(&a)).unwrap_or_default();
 
-        let playing = session
-            .GetPlaybackInfo()
-            .ok()?
-            .PlaybackStatus()
-            .ok()?
-            == PlaybackStatus::Playing;
+        let playing =
+            session.GetPlaybackInfo().ok()?.PlaybackStatus().ok()? == PlaybackStatus::Playing;
 
         let position_ms = session
             .GetTimelineProperties()
@@ -64,15 +60,9 @@ impl NowPlayingSource for Smtc {
             .Position()
             .ok()
             // TimeSpan.Duration is 100 ns units.
-            .map(|ts| (ts.Duration.max(0) / 10_000) as i64)
+            .map(|ts| ts.Duration.max(0) / 10_000)
             .unwrap_or(0);
 
-        Some(TrackInfo {
-            title,
-            artist,
-            album,
-            playing,
-            position_ms,
-        })
+        Some(TrackInfo { title, artist, album, playing, position_ms })
     }
 }

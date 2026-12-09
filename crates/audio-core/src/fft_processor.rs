@@ -12,12 +12,20 @@ pub struct FftProcessor {
     power: Vec<f32>,
 }
 
+impl Default for FftProcessor {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl FftProcessor {
     pub fn new() -> Self {
         let mut planner = rustfft::FftPlanner::<f32>::new();
         let fft = planner.plan_fft_forward(FFT_SIZE);
         let hann = (0..FFT_SIZE)
-            .map(|i| 0.5 * (1.0 - (2.0 * std::f32::consts::PI * i as f32 / (FFT_SIZE - 1) as f32).cos()))
+            .map(|i| {
+                0.5 * (1.0 - (2.0 * std::f32::consts::PI * i as f32 / (FFT_SIZE - 1) as f32).cos())
+            })
             .collect();
         Self {
             fft,

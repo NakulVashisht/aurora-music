@@ -12,7 +12,8 @@ fn client_server_messages_roundtrip() {
         assert_eq!(decode::<ClientMsg>(&bytes).unwrap(), msg);
     }
 
-    let srv = ServerMsg::Welcome { code: "ZZ22AB".into(), members: vec!["ada".into(), "grace".into()] };
+    let srv =
+        ServerMsg::Welcome { code: "ZZ22AB".into(), members: vec!["ada".into(), "grace".into()] };
     assert_eq!(decode::<ServerMsg>(&encode(&srv)).unwrap(), srv);
     let sync = ServerMsg::Sync { from: "ada".into(), id: 7, bpm: 90.0, rms: 0.05, ts_ms: 1 };
     assert_eq!(decode::<ServerMsg>(&encode(&sync)).unwrap(), sync);
@@ -25,6 +26,11 @@ fn room_codes_are_safe_length() {
         assert_eq!(code.len(), CODE_LEN);
         assert!(code.chars().all(|c| SAFE_ALPHABET.contains(c)));
         // Ambiguous glyphs must never appear.
-        assert!(!code.contains('O') && !code.contains('0') && !code.contains('I') && !code.contains('1'));
+        assert!(
+            !code.contains('O')
+                && !code.contains('0')
+                && !code.contains('I')
+                && !code.contains('1')
+        );
     }
 }

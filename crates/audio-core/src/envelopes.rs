@@ -24,10 +24,7 @@ pub struct EnvelopeBank {
 
 impl EnvelopeBank {
     pub fn new(len: usize) -> Self {
-        Self {
-            envs: vec![Envelope::default(); len],
-            out: vec![0.0; len],
-        }
+        Self { envs: vec![Envelope::default(); len], out: vec![0.0; len] }
     }
 
     pub fn apply(&mut self, input: &[f32], dt: f32) -> &[f32] {

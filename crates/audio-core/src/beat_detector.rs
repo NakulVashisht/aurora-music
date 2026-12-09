@@ -71,16 +71,9 @@ impl BeatDetector {
             0.0
         };
 
-        let confidence = if on_beat {
-            ((flux / threshold - 1.0) * 150.0).clamp(20.0, 255.0) as u8
-        } else {
-            0
-        };
+        let confidence =
+            if on_beat { ((flux / threshold - 1.0) * 150.0).clamp(20.0, 255.0) as u8 } else { 0 };
 
-        BeatInfo {
-            beat: on_beat,
-            confidence,
-            bpm,
-        }
+        BeatInfo { beat: on_beat, confidence, bpm }
     }
 }

@@ -8,7 +8,9 @@ fn main() {
         let snap = source.snapshot();
         if snap != last {
             match &snap {
-                Some(t) => println!("{} ms  {} - {}  [{}]", t.position_ms, t.artist, t.title, t.album),
+                Some(t) => {
+                    println!("{} ms  {} - {}  [{}]", t.position_ms, t.artist, t.title, t.album)
+                }
                 None => println!("(no active media session)"),
             }
             last = snap;

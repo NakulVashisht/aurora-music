@@ -71,11 +71,7 @@ pub fn run_pipeline<C: SystemAudioCapture>(
         return Err(anyhow::anyhow!("pipeline cancelled during startup"));
     }
 
-    Ok(PipelineHandle {
-        sample_rate,
-        quit,
-        thread: Some(thread),
-    })
+    Ok(PipelineHandle { sample_rate, quit, thread: Some(thread) })
 }
 
 fn dsp_loop<C: SystemAudioCapture>(

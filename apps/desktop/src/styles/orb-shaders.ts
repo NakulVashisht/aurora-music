@@ -1,5 +1,5 @@
 // Hand-written GLSL for the orb (Milestone 2). Colors arrive as uniforms from
-// orb-palettes.glsl.ts, which mirrors design-system/aura/MASTER.md §2.
+// orb-palettes.glsl.ts, which mirrors design-system/aurora/MASTER.md §2.
 
 export const ORB_VERT = `#version 300 es
 in vec2 aPos;

@@ -10,11 +10,7 @@ pub async fn fetch_lyrics(
     // SMTC does not expose track length; LRCLIB falls back to its search endpoint.
     duration: Option<u64>,
 ) -> Result<Option<LyricsDoc>, String> {
-    let dir = app
-        .path()
-        .app_data_dir()
-        .map_err(|e| e.to_string())?
-        .join("lyrics-cache");
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?.join("lyrics-cache");
     let cache = LyricsCache::new(dir);
 
     if let Some(raw) = cache.get(&artist, &title) {

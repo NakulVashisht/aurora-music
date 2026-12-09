@@ -13,9 +13,7 @@ impl LyricsCache {
 
     fn key(&self, artist: &str, title: &str) -> PathBuf {
         let clean = |s: &str| {
-            s.chars()
-                .map(|c| if c.is_alphanumeric() { c } else { '_' })
-                .collect::<String>()
+            s.chars().map(|c| if c.is_alphanumeric() { c } else { '_' }).collect::<String>()
         };
         self.dir.join(format!("{} - {}.lrc", clean(artist), clean(title)))
     }

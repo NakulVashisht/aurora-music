@@ -21,7 +21,7 @@ pub const BAND_RANGE_HIGH: f32 = 16000.0;
 pub const NUM_BANDS: usize = 32;
 
 /// Envelope time constants (seconds).
-pub const ATTACK_TAU: f32 = 0.010;  // 10 ms
+pub const ATTACK_TAU: f32 = 0.010; // 10 ms
 pub const RELEASE_TAU: f32 = 0.120; // 120 ms
 
 /// Beat detection cooldown (seconds).

@@ -15,7 +15,7 @@ impl Lrclib {
     pub fn new() -> Self {
         Self {
             http: reqwest::Client::builder()
-                .user_agent("Aura/0.1 (+https://github.com/)")
+                .user_agent("AuroraMusic/0.1 (+https://github.com/NakulVashisht/aurora-music)")
                 .timeout(std::time::Duration::from_secs(10))
                 .build()
                 .expect("reqwest client"),

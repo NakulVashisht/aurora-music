@@ -31,11 +31,7 @@ impl NowPlayingSource for Playerctl {
             return None;
         }
 
-        let status = Command::new("playerctl")
-            .arg("status")
-            .output()
-            .ok()?
-            .stdout;
+        let status = Command::new("playerctl").arg("status").output().ok()?.stdout;
         let playing = String::from_utf8_lossy(&status).trim() == "Playing";
 
         // Position as HH:MM:SS or H:MM:SS.
@@ -51,12 +47,6 @@ impl NowPlayingSource for Playerctl {
             .fold(0i64, |acc, part| acc * 60 + part)
             * 1000;
 
-        Some(TrackInfo {
-            title,
-            artist,
-            album,
-            playing,
-            position_ms,
-        })
+        Some(TrackInfo { title, artist, album, playing, position_ms })
     }
 }

@@ -10,7 +10,7 @@ export interface Settings {
   highTrim: number;
 }
 
-const KEY = "aura:settings";
+const KEY = "aurora:settings";
 
 export const DEFAULT_SETTINGS: Settings = {
   palette: "aurora",

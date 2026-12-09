@@ -11,6 +11,12 @@ pub fn band_edge(i: usize) -> f32 {
     BAND_RANGE_LOW * ((BAND_RANGE_HIGH / BAND_RANGE_LOW).ln() * i as f32 / NUM_BANDS as f32).exp()
 }
 
+impl Default for BandExtractor {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl BandExtractor {
     pub fn new() -> Self {
         Self {
@@ -23,7 +29,6 @@ impl BandExtractor {
             ],
         }
     }
-
     #[inline]
     fn bin_freq(bin: usize, sample_rate: u32) -> f32 {
         bin as f32 * sample_rate as f32 / FFT_SIZE as f32
@@ -64,8 +69,7 @@ impl BandExtractor {
                 }
             }
             if f >= BAND_RANGE_LOW {
-                let idx = ((f / BAND_RANGE_LOW).ln()
-                    / (BAND_RANGE_HIGH / BAND_RANGE_LOW).ln()
+                let idx = ((f / BAND_RANGE_LOW).ln() / (BAND_RANGE_HIGH / BAND_RANGE_LOW).ln()
                     * NUM_BANDS as f32) as usize;
                 bands_out[idx.min(NUM_BANDS - 1)] += p;
             }

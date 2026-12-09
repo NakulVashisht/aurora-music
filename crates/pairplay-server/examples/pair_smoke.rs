@@ -2,9 +2,9 @@
 //! Verifies room create, join, sync relay and member-left broadcast over real WebSockets.
 
 use futures_util::{SinkExt, StreamExt};
+use tokio_tungstenite::connect_async;
 use tokio_tungstenite::tungstenite::Error as WsError;
 use tokio_tungstenite::tungstenite::Message as WsMessage;
-use tokio_tungstenite::connect_async;
 
 use pairplay_proto::{decode, encode, ClientMsg, ServerMsg};
 
@@ -16,7 +16,9 @@ where
 {
     loop {
         match sock.next().await {
-            Some(Ok(WsMessage::Binary(bytes))) => return decode(&bytes).expect("decode server msg"),
+            Some(Ok(WsMessage::Binary(bytes))) => {
+                return decode(&bytes).expect("decode server msg")
+            }
             Some(Ok(_)) => continue,
             Some(Err(e)) => panic!("socket error: {e}"),
             None => panic!("socket closed unexpectedly"),
@@ -27,10 +29,7 @@ where
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (mut host, _) = connect_async(URL).await?;
-    host.send(WsMessage::Binary(encode(&ClientMsg::Create {
-        name: "host".into(),
-    })))
-    .await?;
+    host.send(WsMessage::Binary(encode(&ClientMsg::Create { name: "host".into() }))).await?;
 
     let ServerMsg::Welcome { code, members } = read_msg(&mut host).await else {
         panic!("expected Welcome");

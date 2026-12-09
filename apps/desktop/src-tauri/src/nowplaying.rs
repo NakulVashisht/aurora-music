@@ -9,7 +9,7 @@ pub fn spawn(app: AppHandle) {
         let mut source = nowplaying::default_source();
         loop {
             let snap = source.snapshot();
-            let _ = app.emit("aura://nowplaying", &snap);
+            let _ = app.emit("aurora://nowplaying", &snap);
             std::thread::sleep(Duration::from_millis(600));
         }
     });

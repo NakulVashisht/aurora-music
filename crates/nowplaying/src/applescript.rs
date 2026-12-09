@@ -15,7 +15,7 @@ impl AppleScript {
 
 impl NowPlayingSource for AppleScript {
     fn snapshot(&mut self) -> Option<TrackInfo> {
-        let script = r#'
+        let script = r#"
             tell application "System Events"
                 set p to first application process whose background only is false
                 if p is not available then return ""
@@ -29,20 +29,15 @@ impl NowPlayingSource for AppleScript {
                     end if
                 end tell
             end tell
-        '#;
+        "#;
         let out = Command::new("osascript").arg("-e").arg(script).output().ok()?;
         if !out.status.success() {
             return None;
         }
         let s = String::from_utf8_lossy(&out.stdout).trim().to_string();
         let mut parts = s.split('|');
-        let (app, title, artist, playing, pos) = (
-            parts.next()?,
-            parts.next()?,
-            parts.next()?,
-            parts.next()?,
-            parts.next()?,
-        );
+        let (app, title, artist, playing, pos) =
+            (parts.next()?, parts.next()?, parts.next()?, parts.next()?, parts.next()?);
         if app.is_empty() || title.is_empty() {
             return None;
         }

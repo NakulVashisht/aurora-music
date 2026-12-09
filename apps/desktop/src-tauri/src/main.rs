@@ -13,7 +13,7 @@ fn main() {
         .manage(audio::AudioEngine::default())
         .plugin(
             tauri_plugin_window_state::Builder::default()
-                .with_filename("aura-window-state")
+                .with_filename("aurora-window-state")
                 .build(),
         )
         .plugin(tauri_plugin_autostart::init(
@@ -50,5 +50,5 @@ fn main() {
             lyrics::fetch_lyrics,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Aura");
+        .expect("error while running Aurora Music");
 }

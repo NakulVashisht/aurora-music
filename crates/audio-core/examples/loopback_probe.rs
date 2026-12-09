@@ -76,7 +76,7 @@ fn main() -> anyhow::Result<()> {
         if frame.rms > 0.01 {
             h2.store(true, Ordering::Relaxed);
         }
-        if n % 30 == 0 {
+        if n.is_multiple_of(30) {
             println!(
                 "rms={:.4} peak={:.4} bass={:.2} low_mid={:.2} mid={:.2} centroid={:.0}Hz bands[{}..]={:?}",
                 frame.rms,

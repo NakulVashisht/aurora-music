@@ -4,16 +4,16 @@
 pub struct AudioFrame {
     pub rms: f32,
     pub peak: f32,
-    pub bass: f32,          // 20–150 Hz
-    pub low_mid: f32,       // 150–500 Hz
-    pub mid: f32,           // 500–2000 Hz
-    pub high: f32,          // 2000–8000 Hz
-    pub air: f32,           // 8000–16000 Hz
+    pub bass: f32,    // 20–150 Hz
+    pub low_mid: f32, // 150–500 Hz
+    pub mid: f32,     // 500–2000 Hz
+    pub high: f32,    // 2000–8000 Hz
+    pub air: f32,     // 8000–16000 Hz
     pub spectral_centroid: f32,
     pub bpm_estimate: f32,
     pub beat_confidence: u8,
     pub beat: u8,
-    pub bands: [u8; 32],    // 32 log-spaced frequency bands
+    pub bands: [u8; 32],       // 32 log-spaced frequency bands
     pub frame_sent_at_ns: u64, // monotonic timestamp (Section 8.3)
 }
 
@@ -94,9 +94,7 @@ impl AudioFrame {
                 b.copy_from_slice(&buf[38..70]);
                 b
             },
-            frame_sent_at_ns: {
-                u64::from_le_bytes(buf[70..78].try_into().unwrap())
-            },
+            frame_sent_at_ns: { u64::from_le_bytes(buf[70..78].try_into().unwrap()) },
         }
     }
 }

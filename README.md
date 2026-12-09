@@ -1,4 +1,4 @@
-# Aura
+# Aurora Music
 
 Lightweight Tauri 2 + SolidJS desktop music companion. Audio-reactive floating orb, animated lyrics, synced Pair Play rooms.
 
@@ -64,7 +64,7 @@ graph TB
 ## Directory Layout
 
 ```
-aura/
+aurora-music/
 ├── apps/desktop/
 │   ├── src-tauri/          # Tauri 2 Rust app crate
 │   │   ├── src/
@@ -89,7 +89,7 @@ aura/
 │   ├── nowplaying/         # SMTC/MPRIS (M3)
 │   ├── pairplay-proto/     # Shared protocol (M5)
 │   └── pairplay-server/    # WebSocket rooms (M5)
-├── design-system/aura/     # Design tokens + page overrides
+├── design-system/aurora/     # Design tokens + page overrides
 ├── .github/workflows/      # 3-OS CI matrix
 └── Cargo.toml              # Workspace root
 ```
@@ -107,10 +107,10 @@ aura/
 
 ## Design System
 
-- Tokens: `design-system/aura/MASTER.md`
-- Per-page overrides: `design-system/aura/pages/*.md`
-- SolidJS translation notes: `design-system/aura/SOLIDJS_NOTES.md`
-- **Orb palette preview (approval gate):** `design-system/aura/palette-preview.html`
+- Tokens: `design-system/aurora/MASTER.md`
+- Per-page overrides: `design-system/aurora/pages/*.md`
+- SolidJS translation notes: `design-system/aurora/SOLIDJS_NOTES.md`
+- **Orb palette preview (approval gate):** `design-system/aurora/palette-preview.html`
 
 ## License
 

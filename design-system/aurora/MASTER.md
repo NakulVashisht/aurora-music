@@ -1,9 +1,9 @@
-# Aura Design System
+# Aurora Design System
 
-> **Override logic:** Check `design-system/aura/pages/[page-name].md` first.
+> **Override logic:** Check `design-system/aurora/pages/[page-name].md` first.
 > If it exists, its rules **override** this file. Otherwise, follow rules below.
 
-**Project:** Aura — Desktop Music Companion
+**Project:** Aurora — Desktop Music Companion
 **Stack:** Tauri 2 · SolidJS · Tailwind v4 · WebGL2
 **Style:** Liquid Glass / Dark Immersive (catalog Dark-OLED base, upgraded)
 **Mood:** calm, ethereal, nocturnal, premium, tactile
