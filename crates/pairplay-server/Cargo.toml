@@ -6,7 +6,11 @@ edition = "2021"
 [dependencies]
 pairplay-proto = { path = "../pairplay-proto" }
 axum = { version = "0.7", features = ["ws"] }
+futures-util = "0.3"
 dashmap = "6"
 tokio = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+tokio-tungstenite = "0.24"

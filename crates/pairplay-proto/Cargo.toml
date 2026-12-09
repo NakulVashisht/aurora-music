@@ -6,4 +6,3 @@ edition = "2021"
 [dependencies]
 serde = { workspace = true }
 rmp-serde = { workspace = true }
-thiserror = { workspace = true }
