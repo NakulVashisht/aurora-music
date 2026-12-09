@@ -1,4 +1,6 @@
 mod audio;
+mod lyrics;
+mod nowplaying;
 mod tray;
 mod windows;
 
@@ -38,12 +40,14 @@ fn main() {
             app.handle().plugin(shortcuts)?;
 
             tray::setup_tray(app)?;
+            nowplaying::spawn(app.handle().clone());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             audio::subscribe_audio,
             audio::audio_status,
             audio::stop_audio,
+            lyrics::fetch_lyrics,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Aura");

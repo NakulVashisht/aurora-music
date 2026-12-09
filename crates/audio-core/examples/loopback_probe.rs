@@ -37,7 +37,7 @@ fn main() -> anyhow::Result<()> {
             device
                 .supported_output_configs()
                 .ok()
-                .and_then(|mut it| {
+                .and_then(|it| {
                     it.filter(|c| c.sample_format() == cpal::SampleFormat::F32)
                         .max_by_key(|c| c.max_sample_rate())
                 })

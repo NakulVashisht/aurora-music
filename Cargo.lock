@@ -246,6 +246,8 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "audio-core",
+ "lyrics-core",
+ "nowplaying",
  "serde",
  "serde_json",
  "tauri",
@@ -2440,7 +2442,6 @@ dependencies = [
  "reqwest 0.12.28",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
  "tokio",
  "tracing",
 ]
@@ -2656,10 +2657,7 @@ dependencies = [
 name = "nowplaying"
 version = "0.1.0"
 dependencies = [
- "anyhow",
  "serde",
- "thiserror 2.0.21",
- "tracing",
  "windows 0.58.0",
 ]
 
@@ -3025,7 +3023,6 @@ version = "0.1.0"
 dependencies = [
  "rmp-serde",
  "serde",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -3034,8 +3031,10 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "dashmap",
+ "futures-util",
  "pairplay-proto",
  "tokio",
+ "tokio-tungstenite",
  "tracing",
  "tracing-subscriber",
 ]

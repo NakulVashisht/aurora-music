@@ -19,3 +19,5 @@ tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 anyhow = { workspace = true }
 audio-core = { path = "../../../crates/audio-core" }
+nowplaying = { path = "../../../crates/nowplaying" }
+lyrics-core = { path = "../../../crates/lyrics-core" }

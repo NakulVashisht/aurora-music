@@ -1,5 +1,3 @@
-import { createSignal } from "solid-js";
-
 export default function App() {
   return (
     <main class="flex min-h-screen items-center justify-center bg-bg-deep p-6">
