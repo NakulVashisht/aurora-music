@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura — Orb Palette Preview (Awaiting Approval)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #070714; color: #F8FAFC; font-family: system-ui, sans-serif; padding: 2rem; }
+  h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+  .subtitle { color: #94A3B8; font-size: 0.875rem; margin-bottom: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .card { border: 1px solid #312E81; border-radius: 16px; padding: 1.5rem; background: #1B1B30; }
+  .name { font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem; }
+  .orb { width: 160px; height: 160px; border-radius: 50%; margin: 0 auto 1rem; animation: breathe 6s ease-in-out infinite; }
+  .colors { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.75rem; font-family: monospace; }
+  .swatch { padding: 4px 8px; border-radius: 6px; }
+  .approve { margin-top: 2rem; padding: 1rem; border: 1px solid #22C55E; border-radius: 12px; color: #22C55E; font-size: 0.875rem; }
+  @keyframes breathe { 0%,100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+</style>
+</head>
+<body>
+<h1>Aura — Orb Palette Preview</h1>
+<p class="subtitle">These 5 palettes are proposals. Open this file in a browser, review the breathing orbs, then approve or edit. No GLSL will be written until approval.</p>
+<div class="grid">
+
+<div class="card">
+<div class="name">Aurora</div>
+<div class="orb" style="background: radial-gradient(circle at 40% 35%, #B388FF 0%, #00E5FF 30%, #1E88E5 55%, #0F1B3D 75%, #070B1A 100%); box-shadow: 0 0 32px #00E5FF66;"></div>
+<div class="colors">
+<span class="swatch" style="background:#070B1A;color:#F8FAFC">BG #070B1A</span>
+<span class="swatch" style="background:#0F1B3D;color:#F8FAFC">Shadow #0F1B3D</span>
+<span class="swatch" style="background:#1E88E5;color:#F8FAFC">Core #1E88E5</span>
+<span class="swatch" style="background:#00E5FF;color:#070714">Glow #00E5FF</span>
+<span class="swatch" style="background:#B388FF;color:#070714">Sparkle #B388FF</span>
+</div>
+</div>
+
+<div class="card">
+<div class="name">Ember</div>
+<div class="orb" style="background: radial-gradient(circle at 40% 35%, #FFD740 0%, #FF6D00 30%, #E65100 55%, #3D1B0F 75%, #1A0A02 100%); box-shadow: 0 0 32px #FF6D0066;"></div>
+<div class="colors">
+<span class="swatch" style="background:#1A0A02;color:#F8FAFC">BG #1A0A02</span>
+<span class="swatch" style="background:#3D1B0F;color:#F8FAFC">Shadow #3D1B0F</span>
+<span class="swatch" style="background:#E65100;color:#F8FAFC">Core #E65100</span>
+<span class="swatch" style="background:#FF6D00;color:#070714">Glow #FF6D00</span>
+<span class="swatch" style="background:#FFD740;color:#070714">Sparkle #FFD740</span>
+</div>
+</div>
+
+<div class="card">
+<div class="name">Ocean</div>
+<div class="orb" style="background: radial-gradient(circle at 40% 35%, #80D8FF 0%, #2979FF 30%, #1565C0 55%, #0C2D48 75%, #041420 100%); box-shadow: 0 0 32px #2979FF66;"></div>
+<div class="colors">
+<span class="swatch" style="background:#041420;color:#F8FAFC">BG #041420</span>
+<span class="swatch" style="background:#0C2D48;color:#F8FAFC">Shadow #0C2D48</span>
+<span class="swatch" style="background:#1565C0;color:#F8FAFC">Core #1565C0</span>
+<span class="swatch" style="background:#2979FF;color:#070714">Glow #2979FF</span>
+<span class="swatch" style="background:#80D8FF;color:#070714">Sparkle #80D8FF</span>
+</div>
+</div>
+
+<div class="card">
+<div class="name">Mono</div>
+<div class="orb" style="background: radial-gradient(circle at 40% 35%, #FFFFFF 0%, #AAAAAA 30%, #555555 55%, #1F1F1F 75%, #0A0A0A 100%); box-shadow: 0 0 32px #FFFFFF44;"></div>
+<div class="colors">
+<span class="swatch" style="background:#0A0A0A;color:#F8FAFC">BG #0A0A0A</span>
+<span class="swatch" style="background:#1F1F1F;color:#F8FAFC">Shadow #1F1F1F</span>
+<span class="swatch" style="background:#555555;color:#F8FAFC">Core #555555</span>
+<span class="swatch" style="background:#AAAAAA;color:#070714">Glow #AAAAAA</span>
+<span class="swatch" style="background:#FFFFFF;color:#070714">Sparkle #FFFFFF</span>
+</div>
+</div>
+
+<div class="card">
+<div class="name">Neon</div>
+<div class="orb" style="background: radial-gradient(circle at 40% 35%, #00E676 0%, #FF1493 30%, #D500F9 55%, #2A0A3D 75%, #0D0221 100%); box-shadow: 0 0 32px #FF149366;"></div>
+<div class="colors">
+<span class="swatch" style="background:#0D0221;color:#F8FAFC">BG #0D0221</span>
+<span class="swatch" style="background:#2A0A3D;color:#F8FAFC">Shadow #2A0A3D</span>
+<span class="swatch" style="background:#D500F9;color:#F8FAFC">Core #D500F9</span>
+<span class="swatch" style="background:#FF1493;color:#070714">Glow #FF1493</span>
+<span class="swatch" style="background:#00E676;color:#070714">Sparkle #00E676</span>
+</div>
+</div>
+
+</div>
+<div class="approve">
+<strong>Approval gate:</strong> Review these 5 palettes in a browser. Open <code>design-system/palette-preview.html</code>, check the breathing orb animations, verify hex values, then reply <em>approved</em> (or request changes). M2 GLSL will not begin until this is approved.
+</div>
+</body>
+</html>

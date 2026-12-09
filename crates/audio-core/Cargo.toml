@@ -1,0 +1,19 @@
+[package]
+name = "audio-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = { workspace = true }
+tracing = { workspace = true }
+ringbuf = { workspace = true }
+rustfft = { workspace = true }
+
+[target.'cfg(any(target_os = "windows", target_os = "linux"))'.dependencies]
+cpal = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# screencapturekit — see coreaudio_capture.rs notes
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# pipewire — monitor capture is done through cpal/ALSA instead (see pipewire_capture.rs)

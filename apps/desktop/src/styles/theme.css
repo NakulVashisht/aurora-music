@@ -1,0 +1,139 @@
+/* Aura Design Tokens — Tailwind v4 @theme */
+/* Source of truth: design-system/aura/MASTER.md */
+
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/Outfit-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* ── Colors ── */
+  --color-bg: #0F0F23;
+  --color-bg-deep: #070714;
+  --color-surface: #1B1B30;
+  --color-surface-raised: #27273B;
+  --color-border: #312E81;
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-primary: #1E1B4B;
+  --color-primary-contrast: #FFFFFF;
+  --color-secondary: #4338CA;
+  --color-accent: #22C55E;
+  --color-accent-contrast: #0F172A;
+  --color-destructive: #EF4444;
+
+  /* ── Orb Theme Palettes ── */
+  --orb-aurora-deep-bg: #070B1A;
+  --orb-aurora-mid-shadow: #0F1B3D;
+  --orb-aurora-core: #1E88E5;
+  --orb-aurora-glow: #00E5FF;
+  --orb-aurora-sparkle: #B388FF;
+
+  --orb-ember-deep-bg: #1A0A02;
+  --orb-ember-mid-shadow: #3D1B0F;
+  --orb-ember-core: #E65100;
+  --orb-ember-glow: #FF6D00;
+  --orb-ember-sparkle: #FFD740;
+
+  --orb-ocean-deep-bg: #041420;
+  --orb-ocean-mid-shadow: #0C2D48;
+  --orb-ocean-core: #1565C0;
+  --orb-ocean-glow: #2979FF;
+  --orb-ocean-sparkle: #80D8FF;
+
+  --orb-mono-deep-bg: #0A0A0A;
+  --orb-mono-mid-shadow: #1F1F1F;
+  --orb-mono-core: #555555;
+  --orb-mono-glow: #AAAAAA;
+  --orb-mono-sparkle: #FFFFFF;
+
+  --orb-neon-deep-bg: #0D0221;
+  --orb-neon-mid-shadow: #2A0A3D;
+  --orb-neon-core: #D500F9;
+  --orb-neon-glow: #FF1493;
+  --orb-neon-sparkle: #00E676;
+
+  /* ── Typography ── */
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-2xs: 0.625rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-hero: 4.5rem;
+
+  /* ── Spacing ── */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 16px;
+  --spacing-4: 24px;
+  --spacing-5: 32px;
+  --spacing-6: 48px;
+  --spacing-7: 64px;
+
+  /* ── Radius ── */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* ── Blur / Glass ── */
+  --blur-glass: 16px;
+  --blur-heavy: 24px;
+
+  /* ── Glow / Shadow ── */
+  --glow-soft: 0 0 20px;
+  --glow-medium: 0 0 32px;
+  --glow-strong: 0 0 48px;
+
+  /* ── Motion ── */
+  --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-orb-idle: 6000ms;
+  --duration-gradient-loop: 10000ms;
+}
+
+/* Base styles */
+body {
+  background-color: var(--color-bg-deep);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

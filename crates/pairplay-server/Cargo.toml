@@ -1,0 +1,12 @@
+[package]
+name = "pairplay-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+pairplay-proto = { path = "../pairplay-proto" }
+axum = { version = "0.7", features = ["ws"] }
+dashmap = "6"
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

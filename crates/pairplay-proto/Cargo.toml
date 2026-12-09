@@ -1,0 +1,9 @@
+[package]
+name = "pairplay-proto"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+rmp-serde = { workspace = true }
+thiserror = { workspace = true }
